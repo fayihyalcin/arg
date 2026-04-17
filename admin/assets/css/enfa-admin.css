@@ -1,0 +1,246 @@
+.admin-hero-card {
+  background: linear-gradient(135deg, #0d6efd 0%, #4f8cff 55%, #7cabff 100%);
+  color: #fff;
+}
+
+.admin-hero-card h2,
+.admin-hero-card p {
+  color: #fff;
+}
+
+.admin-hero-stat {
+  padding: 24px;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(12px);
+}
+
+.admin-hero-stat strong {
+  display: block;
+  font-size: 42px;
+  line-height: 1;
+}
+
+.admin-hero-stat span {
+  display: block;
+  margin-top: 10px;
+  font-size: 14px;
+  opacity: 0.92;
+}
+
+.badge-notify {
+  position: absolute;
+  top: 3px;
+  right: 1px;
+  font-size: 11px;
+  min-width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #f41127;
+  color: #fff;
+  padding: 0 5px;
+}
+
+.admin-summary-card {
+  height: 100%;
+}
+
+.admin-summary-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.admin-summary-icon .material-icons-outlined {
+  font-size: 24px;
+}
+
+.admin-summary-icon.primary {
+  background: rgba(13, 110, 253, 0.12);
+  color: #0d6efd;
+}
+
+.admin-summary-icon.success {
+  background: rgba(23, 160, 14, 0.12);
+  color: #17a00e;
+}
+
+.admin-summary-icon.warning {
+  background: rgba(255, 193, 7, 0.15);
+  color: #b78103;
+}
+
+.admin-summary-icon.info {
+  background: rgba(13, 202, 240, 0.15);
+  color: #0aa2c0;
+}
+
+.admin-summary-value {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.admin-soft-label {
+  color: #6c757d;
+  font-size: 14px;
+}
+
+.admin-approval-item,
+.admin-stream-item,
+.admin-user-item,
+.admin-activity-item,
+.admin-teacher-item {
+  padding: 18px;
+  border: 1px solid #e9ecef;
+  border-radius: 18px;
+  background: #fff;
+}
+
+.admin-approval-item + .admin-approval-item,
+.admin-stream-item + .admin-stream-item,
+.admin-user-item + .admin-user-item,
+.admin-activity-item + .admin-activity-item,
+.admin-teacher-item + .admin-teacher-item {
+  margin-top: 14px;
+}
+
+.admin-approval-meta,
+.admin-item-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.admin-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.admin-chip.pending {
+  color: #9a6700;
+  background: #fff3cd;
+}
+
+.admin-chip.approved {
+  color: #146c43;
+  background: #d1e7dd;
+}
+
+.admin-chip.rejected {
+  color: #b02a37;
+  background: #f8d7da;
+}
+
+.admin-chip.student {
+  color: #0d6efd;
+  background: rgba(13, 110, 253, 0.12);
+}
+
+.admin-chip.teacher {
+  color: #6f42c1;
+  background: rgba(111, 66, 193, 0.12);
+}
+
+.admin-approval-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.admin-approval-actions .btn {
+  min-width: 110px;
+}
+
+.admin-empty-state {
+  padding: 28px 20px;
+  border: 1px dashed #d8dee6;
+  border-radius: 18px;
+  text-align: center;
+  color: #6c757d;
+}
+
+.admin-activity-item {
+  display: flex;
+  gap: 14px;
+}
+
+.admin-activity-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: rgba(13, 110, 253, 0.12);
+  color: #0d6efd;
+}
+
+.admin-progress-group + .admin-progress-group {
+  margin-top: 18px;
+}
+
+.admin-side-card {
+  background: linear-gradient(180deg, #f8fbff 0%, #eef4ff 100%);
+}
+
+.admin-rule-list {
+  display: grid;
+  gap: 18px;
+}
+
+.admin-rule-item {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.admin-rule-item .material-icons-outlined {
+  width: 42px;
+  height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  background: rgba(13, 110, 253, 0.12);
+  color: #0d6efd;
+}
+
+.admin-rule-item strong {
+  display: block;
+  margin-bottom: 4px;
+}
+
+.notify-list {
+  display: grid;
+  gap: 0;
+  max-height: 420px;
+  overflow: auto;
+}
+
+.notify-list .dropdown-item {
+  white-space: normal;
+  border-bottom: 1px solid #f1f3f5;
+}
+
+.notify-list .dropdown-item:last-child {
+  border-bottom: 0;
+}
+
+@media (max-width: 991px) {
+  .admin-hero-stat {
+    padding: 20px;
+  }
+}

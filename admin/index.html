@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="tr" data-bs-theme="light">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ENFA Super Admin Paneli</title>
+    <link rel="icon" href="assets/images/favicon-32x32.png" type="image/png">
+    <link href="assets/plugins/perfect-scrollbar/css/perfect-scrollbar.css" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="assets/plugins/metismenu/metisMenu.min.css">
+    <link rel="stylesheet" type="text/css" href="assets/plugins/metismenu/mm-vertical.css">
+    <link rel="stylesheet" type="text/css" href="assets/plugins/simplebar/css/simplebar.css">
+    <link href="assets/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Material+Icons+Outlined" rel="stylesheet">
+    <link href="assets/css/bootstrap-extended.css" rel="stylesheet">
+    <link href="sass/main.css" rel="stylesheet">
+    <link href="sass/dark-theme.css" rel="stylesheet">
+    <link href="sass/semi-dark.css" rel="stylesheet">
+    <link href="sass/bordered-theme.css" rel="stylesheet">
+    <link href="sass/responsive.css" rel="stylesheet">
+    <link href="assets/css/enfa-admin.css" rel="stylesheet">
+  </head>
+  <body>
+    <header class="top-header">
+      <nav class="navbar navbar-expand align-items-center gap-4">
+        <div class="btn-toggle">
+          <a href="javascript:;"><i class="material-icons-outlined">menu</i></a>
+        </div>
+        <div class="search-bar flex-grow-1">
+          <div class="position-relative">
+            <input class="form-control rounded-5 px-5 search-control" type="text" placeholder="Öğretmen kaydı, öğrenci, paylaşım veya ihtiyaç ara">
+            <span class="material-icons-outlined position-absolute ms-3 translate-middle-y start-0 top-50">search</span>
+          </div>
+        </div>
+        <ul class="navbar-nav gap-1 nav-right-links align-items-center">
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle dropdown-toggle-nocaret position-relative" data-bs-toggle="dropdown" href="javascript:;">
+              <i class="material-icons-outlined">notifications</i>
+              <span class="badge-notify" id="headerPendingBadge">0</span>
+            </a>
+            <div class="dropdown-menu dropdown-notify dropdown-menu-end shadow">
+              <div class="px-3 py-3 border-bottom">
+                <h5 class="mb-0">Kayıt Bildirimleri</h5>
+              </div>
+              <div class="notify-list" id="headerNotifications"></div>
+              <div class="p-3 border-top text-center">
+                <a class="btn btn-sm btn-primary" href="#approvals">Onay kuyruğuna git</a>
+              </div>
+            </div>
+          </li>
+          <li class="nav-item dropdown">
+            <a href="javascript:;" class="dropdown-toggle dropdown-toggle-nocaret" data-bs-toggle="dropdown">
+              <img src="assets/images/avatars/06.png" class="rounded-circle p-1 border" width="45" height="45" alt="Super admin">
+            </a>
+            <div class="dropdown-menu dropdown-user dropdown-menu-end shadow">
+              <a class="dropdown-item gap-2 py-2" href="/">
+                <i class="material-icons-outlined">travel_explore</i> Public Site
+              </a>
+              <a class="dropdown-item gap-2 py-2" href="#approvals">
+                <i class="material-icons-outlined">verified_user</i> Öğretmen Onayları
+              </a>
+              <a class="dropdown-item gap-2 py-2" href="#activity">
+                <i class="material-icons-outlined">insights</i> Aktivite Merkezi
+              </a>
+              <button class="dropdown-item gap-2 py-2" id="admin-logout" type="button">
+                <i class="material-icons-outlined">logout</i> Çıkış Yap
+              </button>
+            </div>
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <aside class="sidebar-wrapper">
+      <div class="sidebar-header">
+        <div class="logo-icon">
+          <img src="assets/images/logo-icon.png" class="logo-img" alt="ENFA">
+        </div>
+        <div class="logo-name flex-grow-1">
+          <h5 class="mb-0">ENFA Admin</h5>
+        </div>
+        <div class="sidebar-close">
+          <span class="material-icons-outlined">close</span>
+        </div>
+      </div>
+      <div class="sidebar-nav" data-simplebar="true">
+        <ul class="metismenu" id="sidenav">
+          <li>
+            <a href="#overview">
+              <div class="parent-icon"><i class="material-icons-outlined">dashboard</i></div>
+              <div class="menu-title">Genel Bakış</div>
+            </a>
+          </li>
+          <li>
+            <a href="#approvals">
+              <div class="parent-icon"><i class="material-icons-outlined">verified_user</i></div>
+              <div class="menu-title">Öğretmen Onayları</div>
+            </a>
+          </li>
+          <li>
+            <a href="#registrations">
+              <div class="parent-icon"><i class="material-icons-outlined">group_add</i></div>
+              <div class="menu-title">Yeni Kayıtlar</div>
+            </a>
+          </li>
+          <li>
+            <a href="#activity">
+              <div class="parent-icon"><i class="material-icons-outlined">notifications_active</i></div>
+              <div class="menu-title">Bildirim Akışı</div>
+            </a>
+          </li>
+          <li>
+            <a href="#content">
+              <div class="parent-icon"><i class="material-icons-outlined">forum</i></div>
+              <div class="menu-title">Paylaşımlar</div>
+            </a>
+          </li>
+          <li>
+            <a href="#rules">
+              <div class="parent-icon"><i class="material-icons-outlined">rule</i></div>
+              <div class="menu-title">Sistem Kuralları</div>
+            </a>
+          </li>
+        </ul>
+      </div>
+      <div class="p-3 border-top">
+        <div class="card rounded-4 mb-0 admin-side-card">
+          <div class="card-body">
+            <span class="badge bg-primary-subtle text-primary fw-semibold">Super Admin</span>
+            <h6 class="mt-3 mb-2">Öğretmen onayı burada yönetilir</h6>
+            <p class="mb-3">Öğrenciler anında aktif olur, öğretmenler ise kayıt numarasıyla doğrulama kuyruğuna düşer.</p>
+            <a href="/" class="btn btn-primary w-100">Public siteye dön</a>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-wrapper">
+      <div class="main-content">
+        <div class="page-breadcrumb d-none d-sm-flex align-items-center mb-3">
+          <div class="breadcrumb-title pe-3">Dashboard</div>
+          <div class="ps-3">
+            <nav aria-label="breadcrumb">
+              <ol class="breadcrumb mb-0 p-0">
+                <li class="breadcrumb-item"><a href="/"><i class="material-icons-outlined fs-6">home</i></a></li>
+                <li class="breadcrumb-item active" aria-current="page">Super Admin</li>
+              </ol>
+            </nav>
+          </div>
+          <div class="ms-auto">
+            <div class="btn-group">
+              <a href="/" class="btn btn-primary">Sistemi Gör</a>
+              <button type="button" class="btn btn-primary split-bg-primary dropdown-toggle dropdown-toggle-split" data-bs-toggle="dropdown">
+                <span class="visually-hidden">Toggle Dropdown</span>
+              </button>
+              <div class="dropdown-menu dropdown-menu-end">
+                <a class="dropdown-item" href="#approvals">Bekleyen öğretmenler</a>
+                <a class="dropdown-item" href="#registrations">Yeni kullanıcılar</a>
+                <div class="dropdown-divider"></div>
+                <a class="dropdown-item" href="#content">Paylaşımlar ve ihtiyaçlar</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-4" id="overview">
+          <div class="col-12">
+            <div class="card rounded-4 overflow-hidden border-0 admin-hero-card">
+              <div class="card-body p-4 p-lg-5">
+                <div class="row align-items-center g-4">
+                  <div class="col-12 col-xl-8">
+                    <span class="badge bg-white text-primary fw-semibold">ENFA Super Admin Merkezi</span>
+                    <h2 class="mt-3 mb-3">Site içindeki tüm kayıtları, paylaşımları ve öğretmen onay sürecini tek panelden yönet.</h2>
+                    <p class="mb-0">
+                      Öğrenci kayıtları anında aktif olur. Öğretmen kayıtlarında sistem bir kayıt numarası üretir ve bu numara
+                      doğrudan super admin onay kuyruğuna düşer.
+                    </p>
+                  </div>
+                  <div class="col-12 col-xl-4">
+                    <div class="admin-hero-stat" id="heroPendingSummary"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12">
+            <div class="row g-4" id="summaryCards"></div>
+          </div>
+        </div>
+
+        <div class="row g-4 mt-1" id="approvals">
+          <div class="col-12 col-xl-8 d-flex">
+            <div class="card rounded-4 w-100">
+              <div class="card-body">
+                <div class="d-flex align-items-start justify-content-between mb-3">
+                  <div>
+                    <h5 class="mb-1 fw-bold">Öğretmen Onay Kuyruğu</h5>
+                    <p class="mb-0">Yeni gelen öğretmen kayıt numaraları burada görünür. Super admin onay veya red işlemi yapabilir.</p>
+                  </div>
+                  <button class="btn btn-primary" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasApprovals">Hızlı İnceleme</button>
+                </div>
+                <div id="approvalQueue"></div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-xl-4 d-flex">
+            <div class="card rounded-4 w-100" id="activity">
+              <div class="card-body">
+                <div class="d-flex align-items-start justify-content-between mb-3">
+                  <div>
+                    <h5 class="mb-1 fw-bold">Anlık Bildirimler</h5>
+                    <p class="mb-0">Yeni öğrenci kayıtları, öğretmen talepleri ve sistem hareketleri.</p>
+                  </div>
+                </div>
+                <div id="activityFeed"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-4 mt-1" id="registrations">
+          <div class="col-12 col-xl-5 d-flex">
+            <div class="card rounded-4 w-100">
+              <div class="card-body">
+                <div class="d-flex align-items-start justify-content-between mb-3">
+                  <div>
+                    <h5 class="mb-1 fw-bold">Yeni Kullanıcı Kayıtları</h5>
+                    <p class="mb-0">Öğrenci ve öğretmen kayıtlarının son akışı.</p>
+                  </div>
+                </div>
+                <div id="recentUsers"></div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-xl-7 d-flex">
+            <div class="card rounded-4 w-100" id="content">
+              <div class="card-body">
+                <div class="d-flex align-items-start justify-content-between mb-3">
+                  <div>
+                    <h5 class="mb-1 fw-bold">Sitede Olanlar</h5>
+                    <p class="mb-0">Son paylaşılan ihtiyaçlar ve fikir gönderileri.</p>
+                  </div>
+                </div>
+                <div id="contentStream"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-4 mt-1" id="rules">
+          <div class="col-12 col-xl-4 d-flex">
+            <div class="card rounded-4 w-100">
+              <div class="card-body">
+                <h5 class="mb-3 fw-bold">Rol Dağılımı</h5>
+                <div id="roleBreakdown"></div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-xl-4 d-flex">
+            <div class="card rounded-4 w-100">
+              <div class="card-body">
+                <h5 class="mb-3 fw-bold">Onaylanmış Öğretmenler</h5>
+                <div id="approvedTeachers"></div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-xl-4 d-flex">
+            <div class="card rounded-4 w-100">
+              <div class="card-body">
+                <h5 class="mb-3 fw-bold">Sistem Kuralları</h5>
+                <div class="admin-rule-list">
+                  <div class="admin-rule-item">
+                    <span class="material-icons-outlined">school</span>
+                    <div>
+                      <strong>Öğrenci kayıtları</strong>
+                      <p class="mb-0">Kayıt sonrası hesabı anında aktif olur ve platforma erişebilir.</p>
+                    </div>
+                  </div>
+                  <div class="admin-rule-item">
+                    <span class="material-icons-outlined">badge</span>
+                    <div>
+                      <strong>Öğretmen kayıtları</strong>
+                      <p class="mb-0">Her kayıt için benzersiz numara oluşturulur ve onay kuyruğuna düşer.</p>
+                    </div>
+                  </div>
+                  <div class="admin-rule-item">
+                    <span class="material-icons-outlined">monitoring</span>
+                    <div>
+                      <strong>Super admin yetkisi</strong>
+                      <p class="mb-0">Paylaşımlar, ihtiyaçlar, yeni kullanıcılar ve öğretmen başvuruları tek panelde izlenir.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <div class="overlay btn-toggle"></div>
+
+    <footer class="page-footer">
+      <p class="mb-0">ENFA Super Admin Paneli · School collaboration control center</p>
+    </footer>
+
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasApprovals">
+      <div class="offcanvas-header border-bottom">
+        <div>
+          <h5 class="mb-0">Öğretmen Onay Merkezi</h5>
+          <p class="mb-0 text-muted">Kayıt numaralarıyla gelen tüm öğretmen başvuruları</p>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+      </div>
+      <div class="offcanvas-body">
+        <div id="offcanvasApprovalList"></div>
+      </div>
+    </div>
+
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/jquery.min.js"></script>
+    <script src="assets/plugins/perfect-scrollbar/js/perfect-scrollbar.js"></script>
+    <script src="assets/plugins/metismenu/metisMenu.min.js"></script>
+    <script src="assets/plugins/simplebar/js/simplebar.min.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/enfa-admin.js"></script>
+  </body>
+</html>

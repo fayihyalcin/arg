@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ENFA Kayıt Ol</title>
+    <link rel="stylesheet" href="/assets/index-69281e95.css">
+    <link rel="stylesheet" href="/assets/custom.css">
+    <link rel="stylesheet" href="/assets/auth-pages.css">
+  </head>
+  <body class="auth-page-body" data-page="register">
+    <main class="auth-shell">
+      <div class="auth-backdrop">
+        <span class="auth-glow auth-glow-one"></span>
+        <span class="auth-glow auth-glow-two"></span>
+        <span class="auth-grid-pattern"></span>
+      </div>
+
+      <div class="container">
+        <div class="auth-grid auth-grid-register">
+          <section class="auth-form-card">
+            <div class="auth-form-head">
+              <span class="auth-eyebrow">Kayıt Ol</span>
+              <h2>Yeni hesabını oluştur</h2>
+              <p>Rolünü seç, bilgilerini doldur ve ENFA ekosistemine detaylı bir profil ile katıl.</p>
+            </div>
+
+            <form class="auth-form" id="register-form">
+              <div class="auth-form-grid">
+                <div class="auth-field-group">
+                  <label class="auth-label" for="register-name">Ad Soyad</label>
+                  <input
+                    class="auth-field"
+                    id="register-name"
+                    type="text"
+                    name="name"
+                    placeholder="Adını ve soyadını yaz"
+                    required
+                  />
+                </div>
+
+                <div class="auth-field-group">
+                  <label class="auth-label" for="register-email">E-posta adresi</label>
+                  <input
+                    class="auth-field"
+                    id="register-email"
+                    type="email"
+                    name="email"
+                    placeholder="ornek@enfa.edu.tr"
+                    required
+                  />
+                </div>
+
+                <div class="auth-field-group">
+                  <label class="auth-label" for="register-phone">Telefon numarası</label>
+                  <input
+                    class="auth-field"
+                    id="register-phone"
+                    type="tel"
+                    name="phone"
+                    placeholder="05xx xxx xx xx"
+                    required
+                  />
+                </div>
+
+                <div class="auth-field-group">
+                  <label class="auth-label" for="register-password">Şifre</label>
+                  <input
+                    class="auth-field"
+                    id="register-password"
+                    type="password"
+                    name="password"
+                    placeholder="En az 6 karakter"
+                    required
+                  />
+                  <span class="auth-field-hint">Güçlü bir şifre kullanman önerilir.</span>
+                </div>
+              </div>
+
+              <div class="auth-field-group">
+                <span class="auth-label">Rol seçimi</span>
+                <div class="auth-toggle">
+                  <button class="auth-toggle-btn is-active" type="button" data-role="student">Öğrenci</button>
+                  <button class="auth-toggle-btn" type="button" data-role="teacher">Öğretmen</button>
+                </div>
+              </div>
+
+              <div class="auth-role-preview">
+                <article class="auth-role-preview-card is-active" data-role-panel="student">
+                  <strong>Öğrenci hesabı</strong>
+                  <p>Okul numarası, sınıf seviyesi ve alan bilgileriyle detaylı öğrenci profili oluşturulur.</p>
+                </article>
+                <article class="auth-role-preview-card" data-role-panel="teacher">
+                  <strong>Öğretmen hesabı</strong>
+                  <p>Personel numarası, branş ve sorumluluk alanı bilgileri yönetim onayıyla birlikte kayda alınır.</p>
+                </article>
+              </div>
+
+              <div class="auth-field-section" data-role-fields="student">
+                <div class="auth-section-head">
+                  <strong>Öğrenci bilgileri</strong>
+                  <span>Öğrenci profilin için gerekli detaylar</span>
+                </div>
+
+                <div class="auth-form-grid">
+                  <div class="auth-field-group">
+                    <label class="auth-label" for="student-school-number">Okul numarası</label>
+                    <input
+                      class="auth-field"
+                      id="student-school-number"
+                      type="text"
+                      name="studentSchoolNumber"
+                      placeholder="Örn. 2451"
+                    />
+                  </div>
+
+                  <div class="auth-field-group">
+                    <label class="auth-label" for="student-grade-level">Sınıf seviyesi</label>
+                    <select class="auth-field auth-select" id="student-grade-level" name="studentGradeLevel">
+                      <option value="">Sınıf seç</option>
+                      <option value="9">9. Sınıf</option>
+                      <option value="10">10. Sınıf</option>
+                      <option value="11">11. Sınıf</option>
+                      <option value="12">12. Sınıf</option>
+                      <option value="Hazırlık">Hazırlık</option>
+                    </select>
+                  </div>
+
+                  <div class="auth-field-group auth-field-group-full">
+                    <label class="auth-label" for="student-department">Alan / bölüm</label>
+                    <input
+                      class="auth-field"
+                      id="student-department"
+                      type="text"
+                      name="studentDepartment"
+                      placeholder="Sayısal, Eşit Ağırlık, Bilişim, Tasarım..."
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div class="auth-field-section is-hidden" data-role-fields="teacher">
+                <div class="auth-section-head">
+                  <strong>Öğretmen bilgileri</strong>
+                  <span>Onay sürecinde kullanılacak öğretmen detayları</span>
+                </div>
+
+                <div class="auth-form-grid">
+                  <div class="auth-field-group">
+                    <label class="auth-label" for="teacher-staff-number">Personel numarası</label>
+                    <input
+                      class="auth-field"
+                      id="teacher-staff-number"
+                      type="text"
+                      name="teacherStaffNumber"
+                      placeholder="Örn. ENFA-104"
+                      disabled
+                    />
+                  </div>
+
+                  <div class="auth-field-group">
+                    <label class="auth-label" for="teacher-branch">Branş</label>
+                    <input
+                      class="auth-field"
+                      id="teacher-branch"
+                      type="text"
+                      name="teacherBranch"
+                      placeholder="Matematik, Fizik, İngilizce..."
+                      disabled
+                    />
+                  </div>
+
+                  <div class="auth-field-group auth-field-group-full">
+                    <label class="auth-label" for="teacher-responsibility">Sorumlu alan / kulüp</label>
+                    <input
+                      class="auth-field"
+                      id="teacher-responsibility"
+                      type="text"
+                      name="teacherResponsibilityArea"
+                      placeholder="Proje kulübü, danışmanlık, laboratuvar sorumluluğu..."
+                      disabled
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div class="auth-field-group">
+                <label class="auth-label" for="register-bio">Kısa tanıtım</label>
+                <textarea
+                  class="auth-field auth-textarea"
+                  id="register-bio"
+                  name="bio"
+                  placeholder="Kendinden, ilgi alanlarından veya platformda nasıl katkı sunmak istediğinden kısaca bahset."
+                ></textarea>
+                <span class="auth-field-hint">İsteğe bağlıdır. En fazla 280 karakter kullanabilirsin.</span>
+              </div>
+
+              <div class="auth-info-box auth-info-box-accent">
+                <strong>Onay kuralı</strong>
+                <p>
+                  Öğretmen seçildiğinde sistem otomatik bir kayıt kodu oluşturur. Bu kod hem sana gösterilir hem de
+                  yönetim paneline iletilir.
+                </p>
+              </div>
+
+              <div id="auth-message" class="auth-message" aria-live="polite"></div>
+
+              <div class="auth-actions">
+                <button class="cmn--btn auth-submit-btn" type="submit" data-auth-submit>
+                  <span>Kaydı tamamla</span>
+                </button>
+                <a class="enfa-inline-btn" href="/login/">Giriş yap</a>
+                <a class="enfa-inline-btn" href="/">Ana sayfa</a>
+              </div>
+            </form>
+          </section>
+        </div>
+      </div>
+    </main>
+    <script src="/assets/auth-pages.js"></script>
+  </body>
+</html>

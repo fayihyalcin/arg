@@ -8,6 +8,18 @@
     mobileMenuOpen: false,
     dashboardSidebarOpen: false,
     modalOpen: false,
+    registerRole: "student",
+    registerMessage: null,
+    loginMessage: null,
+    registerDraft: {
+      name: "",
+      email: "",
+      password: "",
+    },
+    loginDraft: {
+      email: "",
+      password: "",
+    },
   };
 
   const data = {
@@ -179,6 +191,8 @@
         comments: 4,
       },
     ],
+    registeredUsers: [],
+    activity: [],
     tables: [
       { name: "users", fields: ["id", "name", "email", "password", "role"] },
       { name: "needs", fields: ["id", "title", "description", "urgency", "status", "user_id"] },
@@ -211,6 +225,37 @@
       "Flutter mobil uygulama",
     ],
   };
+
+  function syncSharedData() {
+    if (!window.ENFAStore) return;
+    const snapshot = window.ENFAStore.ensure();
+    data.needs = snapshot.needs;
+    data.posts = snapshot.posts;
+    data.registeredUsers = snapshot.users;
+    data.activity = snapshot.activity;
+  }
+
+  function dashboardStats() {
+    if (!window.ENFAStore) {
+      return data.stats;
+    }
+    return [
+      { value: data.needs.length, label: "Toplam ihtiyaç" },
+      { value: data.resources.length, label: "Toplam kaynak" },
+      { value: data.registeredUsers.length, label: "Kullanıcı sayısı" },
+      { value: data.polls.length, label: "Aktif anket" },
+    ];
+  }
+
+  syncSharedData();
+
+  function escapeAttribute(value) {
+    return String(value || "")
+      .replace(/&/g, "&amp;")
+      .replace(/"/g, "&quot;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;");
+  }
 
   function icon(type) {
     const map = {
@@ -458,6 +503,7 @@
   }
 
   function render() {
+    syncSharedData();
     app.innerHTML = `
       <header class="header-section">
         <div class="container">
@@ -475,7 +521,10 @@
               <a href="#roadmap">Yol Haritası</a>
             </nav>
             <div class="menu__components d-flex align-items-center">
-              <a href="#modules" class="cmn--btn"><span>Modülleri İncele</span></a>
+              <div class="enfa-inline-group">
+                <a href="/login/" class="enfa-inline-btn">Giriş Yap</a>
+                <a href="/register/" class="cmn--btn"><span>Kayıt Ol</span></a>
+              </div>
             </div>
           </div>
         </div>
@@ -566,33 +615,42 @@
           <div class="container">
             <div class="project__head text-center">
               <span class="common__sub">Authentication</span>
-              <h2>Öğrenci ve öğretmen odaklı sade giriş akışı</h2>
+              <h2>Gerçek giriş, kayıt ve öğretmen onay akışı</h2>
             </div>
             <div class="enfa-auth-wrap">
               <article class="enfa-card" data-reveal>
-                <h3>Login</h3>
-                <p>Email / şifre ile giriş, beni hatırla ve hızlı erişim akışı.</p>
+                <h3>Giriş Yap</h3>
+                <p>Öğrenci, öğretmen ve Super Admin girişi artık tek bir gerçek giriş sayfası üzerinden yapılıyor.</p>
                 <div class="enfa-form-row">
-                  <input class="enfa-field" placeholder="Email adresi" />
-                  <input class="enfa-field" placeholder="Şifre" type="password" />
-                  <div class="enfa-role-switch">
-                    <span class="enfa-role-badge is-active">Beni Hatırla</span>
+                  <div class="enfa-auth-note">
+                    <strong>Tek giriş alanı</strong>
+                    <p>Süper Admin için ayrı bir buton yok. Yetkili giriş de aynı giriş sayfasından yapılıyor.</p>
                   </div>
-                  <button class="cmn--btn"><span>Giriş yap</span></button>
+                  <div class="enfa-auth-note">
+                    <strong>Öğretmen onayı</strong>
+                    <p>Öğretmen hesabı ancak Super Admin aynı kayıt kodunu onayladıktan sonra girişe açılır.</p>
+                  </div>
+                  <div class="enfa-inline-group">
+                    <a class="cmn--btn" href="/login/"><span>Giriş sayfasına git</span></a>
+                  </div>
                 </div>
               </article>
               <article class="enfa-card" data-reveal>
-                <h3>Register</h3>
-                <p>Ad soyad, email, şifre ve rol seçimi ile hızlı kayıt deneyimi.</p>
+                <h3>Kayıt Ol</h3>
+                <p>Kayıt sayfası gerçek veritabanına yazıyor. Öğrenci hesabı aktif açılır, öğretmen hesabı ise kod ile beklemeye alınır.</p>
                 <div class="enfa-form-row">
-                  <input class="enfa-field" placeholder="Ad Soyad" />
-                  <input class="enfa-field" placeholder="Email adresi" />
-                  <input class="enfa-field" placeholder="Şifre" type="password" />
-                  <div class="enfa-role-switch">
-                    <span class="enfa-role-badge is-active">Öğrenci</span>
-                    <span class="enfa-role-badge">Öğretmen</span>
+                  <div class="enfa-auth-note">
+                    <strong>Öğrenci kuralı</strong>
+                    <p>Öğrenci hesabı oluşturulduğu anda sisteme giriş yapabilir.</p>
                   </div>
-                  <button class="cmn--btn"><span>Kayıt ol</span></button>
+                  <div class="enfa-auth-note">
+                    <strong>Öğretmen kuralı</strong>
+                    <p>Kayıtta verilen kod öğretmene ve Super Admin paneline aynı anda düşer. Onay sonrası giriş açılır.</p>
+                  </div>
+                  <div class="enfa-inline-group">
+                    <a class="cmn--btn" href="/register/"><span>Kayıt sayfasına git</span></a>
+                    <a class="enfa-inline-btn" href="/login/">Zaten hesabım var</a>
+                  </div>
                 </div>
               </article>
             </div>
@@ -632,7 +690,7 @@
                   </div>
                 </div>
                 <div class="enfa-stat-grid">
-                  ${data.stats
+                  ${dashboardStats()
                     .map(
                       (item) => `
                         <div class="enfa-panel enfa-kpi">
@@ -865,6 +923,7 @@
   }
 
   function bindEvents() {
+    const storeApi = window.ENFAStore;
     const mobileToggle = document.getElementById("mobile-toggle");
     if (mobileToggle) {
       mobileToggle.addEventListener("click", function () {
@@ -918,14 +977,15 @@
       needForm.addEventListener("submit", function (event) {
         event.preventDefault();
         const formData = new FormData(needForm);
-        data.needs.unshift({
-          id: Date.now(),
-          title: formData.get("title"),
-          description: formData.get("description"),
-          urgency: formData.get("urgency"),
-          status: "Bekliyor",
-          owner: formData.get("owner"),
-        });
+        if (storeApi) {
+          storeApi.addNeed({
+            title: formData.get("title"),
+            description: formData.get("description"),
+            urgency: formData.get("urgency"),
+            owner: formData.get("owner"),
+          });
+        }
+        syncSharedData();
         state.modalOpen = false;
         state.activeTab = "needs";
         state.needsFilter = "all";
@@ -938,7 +998,13 @@
         const id = Number(button.getAttribute("data-id"));
         const item = data.needs.find((need) => need.id === id);
         if (item) {
-          item.status = item.status === "Bekliyor" ? "Çözüldü" : "Bekliyor";
+          const nextStatus = item.status === "Bekliyor" ? "Çözüldü" : "Bekliyor";
+          if (storeApi) {
+            storeApi.updateNeedStatus(id, nextStatus);
+            syncSharedData();
+          } else {
+            item.status = nextStatus;
+          }
           render();
         }
       });
@@ -962,11 +1028,127 @@
         const postId = Number(button.getAttribute("data-post-id"));
         const post = data.posts.find((item) => item.id === postId);
         if (post) {
-          post.likes += 1;
+          if (storeApi) {
+            storeApi.likePost(postId);
+            syncSharedData();
+          } else {
+            post.likes += 1;
+          }
           render();
         }
       });
     });
+
+    document.querySelectorAll("[data-register-role]").forEach((button) => {
+      button.addEventListener("click", function () {
+        state.registerRole = button.getAttribute("data-register-role");
+        render();
+      });
+    });
+
+    document.querySelectorAll("#register-form input").forEach((input) => {
+      input.addEventListener("input", function () {
+        state.registerDraft[input.name] = input.value;
+      });
+    });
+
+    const registerForm = document.getElementById("register-form");
+    if (registerForm) {
+      registerForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+        const formData = new FormData(registerForm);
+        if (!storeApi) return;
+        const store = storeApi.registerUser({
+          name: formData.get("name"),
+          email: formData.get("email"),
+          role: state.registerRole,
+        });
+        const createdUser = store.users[0];
+        syncSharedData();
+        state.registerMessage =
+          createdUser.role === "teacher"
+            ? {
+                tone: "warn",
+                title: "Öğretmen kaydı onaya gönderildi",
+                body:
+                  createdUser.registrationNo +
+                  " numarası üretildi. Bu kayıt şimdi super admin panelindeki öğretmen onay kuyruğunda görünüyor.",
+              }
+            : {
+                tone: "success",
+                title: "Öğrenci hesabı aktif edildi",
+                body: createdUser.name + " artık sistemi hemen kullanabilir.",
+              };
+        state.registerDraft = {
+          name: "",
+          email: "",
+          password: "",
+        };
+        state.loginMessage = null;
+        registerForm.reset();
+        render();
+      });
+    }
+
+    document.querySelectorAll("#login-form input").forEach((input) => {
+      input.addEventListener("input", function () {
+        state.loginDraft[input.name] = input.value;
+      });
+    });
+
+    const loginForm = document.getElementById("login-form");
+    if (loginForm) {
+      loginForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+        const formData = new FormData(loginForm);
+        const email = String(formData.get("email") || "").toLowerCase();
+        const user = data.registeredUsers.find(function (item) {
+          return item.email.toLowerCase() === email;
+        });
+        if (!user) {
+          state.loginMessage = {
+            tone: "info",
+            title: "Kullanıcı bulunamadı",
+            body: "Önce kayıt ol formundan öğrenci veya öğretmen hesabı oluşturabilirsin.",
+          };
+          render();
+          return;
+        }
+
+        if (user.role === "teacher" && user.status === "pending") {
+          state.loginMessage = {
+            tone: "warn",
+            title: "Öğretmen hesabı onay bekliyor",
+            body:
+              user.registrationNo +
+              " numaralı başvuru henüz super admin tarafından onaylanmadı. Onay sonrası giriş yapılabilecek.",
+          };
+        } else if (user.role === "teacher" && user.status === "rejected") {
+          state.loginMessage = {
+            tone: "warn",
+            title: "Öğretmen kaydı reddedildi",
+            body: "Başvurun admin panelinde reddedildi. Yeni bir kayıt oluşturman gerekiyor.",
+          };
+        } else {
+          state.loginMessage = {
+            tone: "success",
+            title: "Giriş izni hazır",
+            body:
+              user.name +
+              (user.role === "student"
+                ? " öğrenci hesabıyla sisteme doğrudan erişebilir."
+                : " öğretmen hesabı onaylandığı için sisteme giriş yapabilir."),
+          };
+        }
+
+        state.registerMessage = null;
+        state.loginDraft = {
+          email: String(formData.get("email") || ""),
+          password: String(formData.get("password") || ""),
+        };
+        render();
+      });
+    }
 
     document.querySelectorAll("[data-contact]").forEach((button) => {
       button.addEventListener("click", function () {

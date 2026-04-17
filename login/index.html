@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ENFA Giriş Yap</title>
+    <link rel="stylesheet" href="/assets/index-69281e95.css">
+    <link rel="stylesheet" href="/assets/custom.css">
+    <link rel="stylesheet" href="/assets/auth-pages.css">
+  </head>
+  <body class="auth-page-body" data-page="login">
+    <main class="auth-shell">
+      <div class="auth-backdrop">
+        <span class="auth-glow auth-glow-one"></span>
+        <span class="auth-glow auth-glow-two"></span>
+        <span class="auth-grid-pattern"></span>
+      </div>
+
+      <div class="container">
+        <div class="auth-grid auth-grid-login">
+          <section class="auth-form-card">
+            <div class="auth-form-head">
+              <span class="auth-eyebrow">Giriş Yap</span>
+              <h2>Hesabına eriş</h2>
+              <p>Bilgilerini gir, sistem seni rolüne uygun panele yönlendirsin.</p>
+            </div>
+
+            <form class="auth-form" id="login-form">
+              <div class="auth-field-group">
+                <label class="auth-label" for="login-identifier">E-posta veya kullanıcı adı</label>
+                <input
+                  class="auth-field"
+                  id="login-identifier"
+                  type="text"
+                  name="identifier"
+                  placeholder="ornek@enfa.edu.tr"
+                  required
+                />
+                <span class="auth-field-hint">Öğrenci, öğretmen ve yetkili girişleri aynı alandan yapılır.</span>
+              </div>
+
+              <div class="auth-field-group">
+                <label class="auth-label" for="login-password">Şifre</label>
+                <input
+                  class="auth-field"
+                  id="login-password"
+                  type="password"
+                  name="password"
+                  placeholder="Şifreni gir"
+                  required
+                />
+                <span class="auth-field-hint">Öğretmen hesabı onay bekliyorsa girişte kayıt kodun tekrar gösterilir.</span>
+              </div>
+
+              <div class="auth-checklist">
+                <div class="auth-check-item">
+                  <span></span>
+                  Öğrenci hesapları anında aktif olur.
+                </div>
+                <div class="auth-check-item">
+                  <span></span>
+                  Öğretmen girişi için onay kodu gerekir.
+                </div>
+                <div class="auth-check-item">
+                  <span></span>
+                  Yetkili erişim sadece bu form üzerinden yapılır.
+                </div>
+              </div>
+
+              <div class="auth-info-box auth-info-box-accent">
+                <strong>Öğretmen onay sistemi</strong>
+                <p>
+                  Hesabın beklemedeyse sistem sana kayıt kodunu tekrar verir. Aynı kod Super Admin panelinde
+                  görüntülenir ve onay sonrası girişin açılır.
+                </p>
+              </div>
+
+              <div id="auth-message" class="auth-message" aria-live="polite"></div>
+
+              <div class="auth-actions">
+                <button class="cmn--btn auth-submit-btn" type="submit" data-auth-submit>
+                  <span>Giriş yap</span>
+                </button>
+                <a class="enfa-inline-btn" href="/register/">Kayıt ol</a>
+                <a class="enfa-inline-btn" href="/">Ana sayfa</a>
+              </div>
+            </form>
+          </section>
+        </div>
+      </div>
+    </main>
+    <script src="/assets/auth-pages.js"></script>
+  </body>
+</html>
