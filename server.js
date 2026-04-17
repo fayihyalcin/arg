@@ -50,6 +50,19 @@ const server = http.createServer((req, res) => {
       return;
     }
 
+    if (!error && stats.isDirectory()) {
+      const directoryIndex = path.join(filePath, "index.html");
+      fs.stat(directoryIndex, (directoryError, directoryStats) => {
+        if (!directoryError && directoryStats.isFile()) {
+          sendFile(directoryIndex, res);
+          return;
+        }
+
+        sendFile(path.join(rootDir, "index.html"), res);
+      });
+      return;
+    }
+
     const isAssetRequest = path.extname(normalizedPath) !== "";
     if (isAssetRequest) {
       res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });
@@ -62,5 +75,5 @@ const server = http.createServer((req, res) => {
 });
 
 server.listen(port, host, () => {
-  console.log(`Matias mirror running at http://${host}:${port}`);
+  console.log(`ENFA site running at http://${host}:${port}`);
 });

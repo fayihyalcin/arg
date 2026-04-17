@@ -342,12 +342,57 @@ p {
   border: 1px solid var(--cusborder);
   color: var(--white);
   background: transparent;
+  cursor: pointer;
 }
 
 .enfa-role-badge.is-active {
   background: var(--base);
   color: var(--title);
   border-color: var(--base);
+}
+
+.enfa-auth-note {
+  padding: 16px 18px;
+  border-radius: 12px;
+  border: 1px solid var(--cusborder);
+  background: rgba(201, 243, 29, 0.06);
+}
+
+.enfa-auth-note strong,
+.enfa-auth-status strong {
+  color: var(--white);
+}
+
+.enfa-auth-note p,
+.enfa-auth-status p {
+  margin: 8px 0 0;
+}
+
+.enfa-auth-status {
+  padding: 16px 18px;
+  border-radius: 12px;
+  border: 1px solid var(--cusborder);
+}
+
+.enfa-auth-status.success {
+  background: rgba(63, 202, 144, 0.12);
+  border-color: rgba(63, 202, 144, 0.24);
+}
+
+.enfa-auth-status.warn {
+  background: rgba(255, 163, 17, 0.12);
+  border-color: rgba(255, 163, 17, 0.24);
+}
+
+.enfa-auth-status.info {
+  background: rgba(201, 243, 29, 0.06);
+  border-color: rgba(201, 243, 29, 0.2);
+}
+
+.enfa-inline-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
 .enfa-dashboard {
